@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the Dungeon</title>
+    <link rel="stylesheet" href="maze_style.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Metamorphous&amp;display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="media/dragon.ico"/>
+</head>
+
+<body>
+    <div class="container">
+        <h1>DUNGEON MAZE</h1>
+
+        <div class="map-container">
+            <div class="background-image"><img src="media/background.png" alt="Background"></div>
+            <div class="location-name" id="locationName">Hallway</div>
+            <img id="mapImage" src="media/00N.png" alt="Current map view">
+            <button class="interaction-button" id="interactionBtn"></button>
+        </div>
+
+        <div class="controls">
+            <button id="turnLeftBtn">↶</button>
+            <button id="frontBtn">↑</button>
+            <button id="turnRightBtn">↷</button>
+            <button id="leftBtn">←</button>
+            <div class="orientation-indicator" id="orientationIndicator">N</div>
+            <button id="rightBtn">→</button>
+            <button id="backBtn">↓</button>
+        </div>
+    </div>
+
+    <audio id="soundPortcullis" preload="auto">
+        <source src="media/portcullis.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="soundSteps" preload="auto">
+        <source src="media/steps.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="soundLever" preload="auto">
+        <source src="media/lever.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="maze_map.js"></script>
+    <script src="maze_script.js"></script>
+</body>
+
+</html>

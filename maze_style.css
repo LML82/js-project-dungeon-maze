@@ -1,0 +1,282 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle, #745b41, #1a1106);
+    font-family: "Metamorphous", serif;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    position: relative;
+    background: rgba(116, 91, 65, 0.75);
+    box-shadow: 15px 15px 20px rgba(0, 0, 0, 0.5);
+    padding: 30px;
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: 900px;
+    z-index: -1;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #a0a0a0, #ffea73);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.map-container {
+    background: #1a1106;
+    padding: 10px;
+    margin: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    border: 1px solid #745b41;
+}
+
+#mapImage {
+    max-width: 100%;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    object-fit: cover;
+    background: linear-gradient(45deg, #ffea73, #1a1106);
+}
+
+.interaction-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 200px;
+    background: transparent;
+    border: none;
+    z-index: 10;
+}
+
+.location-name {
+    font-size: 1.2rem;
+    margin: 0 0 10px;
+    color: #ffea73;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.controls button,
+.orientation-indicator {
+    background: radial-gradient(circle, #fff, #1a1106);
+    color: #1a1106;
+    border: 2px solid #1a1106;
+    padding: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    background: radial-gradient(circle, #ffea73, #1a1106);
+}
+
+.controls button:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.orientation-indicator {
+    cursor: default;
+    font-size: 1.5rem;
+    background: radial-gradient(circle, #ffffff, #1a1106);
+    color: #1a1106;
+    border: 2px solid #1a1106;
+    border-radius: 50%;
+}
+
+/* D-pad buttons */
+#turnLeftBtn {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#frontBtn {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#turnRightBtn {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+#leftBtn {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#orientationIndicator {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#rightBtn {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+#backBtn {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+@keyframes shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-5px);
+    }
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 2.2rem;
+    }
+    .controls {
+        max-width: 150px;
+        gap: 6px;
+    }
+    .controls button,
+    .orientation-indicator {
+        font-size: 1.2rem;
+    }
+    .orientation-indicator {
+        font-size: 1rem;
+    }
+    .location-name {
+        font-size: 1.5rem;
+    }
+}
+
+/* ── Victory overlay ── */
+#victoryOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+#victoryModal {
+    background: radial-gradient(circle at top, #3a2a14, #1a1106);
+    border: 1px solid #745b41;
+    padding: 40px 48px;
+    text-align: center;
+    max-width: 360px;
+    width: 90%;
+    box-shadow: 15px 15px 20px rgba(0, 0, 0, 0.5), 0 0 40px rgba(116, 91, 65, 0.3);
+    color: #fff;
+}
+
+.victory-icon {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+}
+
+.victory-title {
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+    background: linear-gradient(to right, #a0a0a0, #ffea73);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 2px;
+}
+
+.victory-message {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #c8b078;
+    margin-bottom: 28px;
+}
+
+#restartBtn {
+    background: radial-gradient(circle, #fff, #1a1106);
+    color: #1a1106;
+    border: 2px solid #1a1106;
+    padding: 10px 32px;
+    font-size: 1.1rem;
+    font-family: "Metamorphous", serif;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+#restartBtn:hover {
+    background: radial-gradient(circle, #ffea73, #1a1106);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+#restartBtn:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
